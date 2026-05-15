@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FROM TEXT TO FEELING | AI 감성 분석 서비스</title>
+    <meta name="description" content="문장을 입력하면 AI가 감성을 분석합니다. 긍정, 부정, 중립 분석 결과와 신뢰도를 확인하세요.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">FROM TEXT TO FEELING</div>
+            <div class="status-badge">AI POWERED</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">FROM TEXT<br>TO FEELING</h1>
+                <p class="hero-subtitle">문장을 입력하면 AI가 감성을 분석합니다.</p>
+            </div>
+        </section>
+
+        <section class="analysis-section">
+            <div class="container">
+                <div class="panel input-panel">
+                    <textarea id="inputText" placeholder="분석할 텍스트를 입력하세요 (최대 1000자)..." maxlength="1000"></textarea>
+                    <div class="panel-footer">
+                        <span id="charCount">0/1000</span>
+                        <button id="analyzeBtn" class="btn btn-primary">분석하기</button>
+                    </div>
+                </div>
+
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>AI가 문장을 분석하고 있습니다...</p>
+                </div>
+
+                <div id="errorBox" class="error-box hidden">
+                    <p id="errorMessage"></p>
+                </div>
+
+                <div id="resultCard" class="panel result-panel hidden">
+                    <div class="result-header">
+                        <span class="label">분석 결과</span>
+                        <div id="sentimentBadge" class="badge">긍정</div>
+                    </div>
+                    <div class="result-body">
+                        <div class="confidence-area">
+                            <div class="confidence-label">
+                                <span>신뢰도</span>
+                                <span id="confidenceValue">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="confidenceBar" class="progress-fill"></div>
+                            </div>
+                        </div>
+                        <div class="reason-area">
+                            <span class="label">분석 근거</span>
+                            <p id="reasonText"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 FROM TEXT TO FEELING. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
